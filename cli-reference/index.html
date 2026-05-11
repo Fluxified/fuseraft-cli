@@ -1,0 +1,2585 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-agent orchestration CLI built on Microsoft Agent Framework">
+      
+      
+      
+        <link rel="canonical" href="https://fuseraft.github.io/fuseraft-cli/cli-reference/">
+      
+      
+        <link rel="prev" href="../getting-started/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>CLI Reference - fuseraft-cli</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="fuseraft-cli" class="md-header__button md-logo" aria-label="fuseraft-cli" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            fuseraft-cli
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fuseraft/fuseraft-cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fuseraft/fuseraft-cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  CLI Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Configuration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../models/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models & Providers
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Plugins
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../strategies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Strategies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../validators/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Validators
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../harness-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Harness Engineering
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mcp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  MCP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../governance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Governance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sessions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Sessions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../design/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Design
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="fuseraft-cli" class="md-nav__button md-logo" aria-label="fuseraft-cli" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    fuseraft-cli
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fuseraft/fuseraft-cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fuseraft/fuseraft-cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="fuseraft run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#human-in-the-loop-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human-in-the-loop controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-repl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft repl
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="fuseraft context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context remove
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harness-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Harness Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft run
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="fuseraft run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#human-in-the-loop-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human-in-the-loop controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-repl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft repl
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuseraft-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="fuseraft context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fuseraft-context-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fuseraft context remove
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/fuseraft/fuseraft-cli/edit/main/docs/cli-reference.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="cli-reference">CLI Reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h1>
+<h2 id="fuseraft-run"><code>fuseraft run</code><a class="headerlink" href="#fuseraft-run" title="Permanent link">&para;</a></h2>
+<p>Run a task against the orchestration team.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fuseraft run [task] [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[task]</code></td>
+<td>Task description. If omitted, you are prompted interactively.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c, --config &lt;path&gt;</code></td>
+<td><code>config/orchestration.yaml</code></td>
+<td>Path to the orchestration config file. YAML (<code>.yaml</code> / <code>.yml</code>) and JSON (<code>.json</code>) are both accepted.</td>
+</tr>
+<tr>
+<td><code>-f, --task-file &lt;path&gt;</code></td>
+<td>—</td>
+<td>Read the task from a plain-text file instead of the command line. Useful for long or multi-line tasks. Ignored when resuming.</td>
+</tr>
+<tr>
+<td><code>-r, --resume [sessionId]</code></td>
+<td>—</td>
+<td>Resume an incomplete session. Omit the ID to choose from a list.</td>
+</tr>
+<tr>
+<td><code>--hitl</code></td>
+<td>off</td>
+<td>Human-in-the-loop mode. Pauses after every agent turn; you can inject a message, press Enter to continue, or type <code>q</code> to quit.</td>
+</tr>
+<tr>
+<td><code>-o, --output &lt;path&gt;</code></td>
+<td>—</td>
+<td>Write the full session transcript to a Markdown file.</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>off</td>
+<td>Enable debug logging, including token counts per turn.</td>
+</tr>
+<tr>
+<td><code>--tools</code></td>
+<td>off</td>
+<td>Show tool calls made by each agent inline in the turn panel.</td>
+</tr>
+<tr>
+<td><code>--no-banner</code></td>
+<td>off</td>
+<td>Skip the ASCII banner. Useful for CI or piped output.</td>
+</tr>
+<tr>
+<td><code>--ci</code></td>
+<td>off</td>
+<td>CI mode. After the session ends, reads <code>.fuseraft/test-report.json</code> and exits with code <code>2</code> if any criterion has <code>status: FAIL</code>. Exits <code>0</code> if the report is absent or all criteria pass.</td>
+</tr>
+<tr>
+<td><code>--devui</code></td>
+<td>off</td>
+<td>Start a local web server and print a URL for real-time session visualization. See <a href="#devui">DevUI</a> below.</td>
+</tr>
+<tr>
+<td><code>--work-dir &lt;path&gt;</code></td>
+<td>—</td>
+<td>Set the working directory for the session. Priority: flag &gt; <code>Security.FileSystemSandboxPath</code> in the config &gt; current directory.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Run with default config and inline task</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>fuseraft<span class="w"> </span>run<span class="w"> </span><span class="s2">&quot;Add pagination to the user list endpoint&quot;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Read the task from a file (useful for long or multi-line tasks)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-f<span class="w"> </span>task.md
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-f<span class="w"> </span>task.md<span class="w"> </span>-c<span class="w"> </span>my-team.json<span class="w"> </span>-o<span class="w"> </span>transcript.md
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c1"># Use a custom config — JSON or YAML both work</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>configs/research-team.json<span class="w"> </span><span class="s2">&quot;Summarise recent papers on diffusion models&quot;</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>configs/my-team.yaml<span class="w"> </span><span class="s2">&quot;Refactor the auth module&quot;</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># Resume a specific session</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--resume<span class="w"> </span>a3f92c1d
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c1"># Resume interactively (shows a selection list)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--resume
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c1"># Human-in-the-loop: review each turn before it continues</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--hitl<span class="w"> </span><span class="s2">&quot;Refactor the payment module&quot;</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c1"># Show tool calls inline in the turn panel</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--tools<span class="w"> </span><span class="s2">&quot;Refactor the auth module&quot;</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--tools<span class="w"> </span>--hitl<span class="w"> </span><span class="s2">&quot;Build a REST API in Go with JWT auth&quot;</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="c1"># Open a real-time visualization in the browser while the session runs</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--devui<span class="w"> </span><span class="s2">&quot;Build a REST API in Go with JWT auth&quot;</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--devui<span class="w"> </span>-c<span class="w"> </span>my-team.yaml<span class="w"> </span><span class="s2">&quot;Migrate the database schema&quot;</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="c1"># Save a transcript</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-o<span class="w"> </span>transcript.md<span class="w"> </span><span class="s2">&quot;Build a REST API&quot;</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="c1"># Set the working directory explicitly (useful when the config has no sandbox path)</span>
+<a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--work-dir<span class="w"> </span>~/github/fuseraft/kiwi<span class="w"> </span>-c<span class="w"> </span>kiwi-dev.yaml<span class="w"> </span><span class="s2">&quot;Add a string interpolation function to lib/string.kiwi&quot;</span>
+<a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a>
+<a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="c1"># Work-dir is also inferred automatically from Security.FileSystemSandboxPath in the config</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>kiwi-dev.yaml<span class="w"> </span><span class="s2">&quot;Add a string interpolation function to lib/string.kiwi&quot;</span>
+</code></pre></div>
+<p><strong>Task input priority</strong></p>
+<p>When multiple task inputs are provided, the following order applies:</p>
+<ol>
+<li><strong>Session checkpoint</strong> — when resuming, the original task is always used; <code>[task]</code> and <code>--task-file</code> are ignored with a warning</li>
+<li><strong><code>--task-file</code></strong> — if supplied, the file contents are used as the task</li>
+<li><strong><code>[task]</code></strong> — the positional argument</li>
+<li><strong>Interactive prompt</strong> — if nothing is supplied, you are asked to type a task</li>
+<li><strong>Built-in demo</strong> — if the prompt is left blank, a default demo task runs</li>
+</ol>
+<p>The task file is read as plain UTF-8 text. Leading and trailing whitespace is trimmed. The file can contain any content — Markdown, plain prose, bullet lists, structured specs.</p>
+<h3 id="human-in-the-loop-controls">Human-in-the-loop controls<a class="headerlink" href="#human-in-the-loop-controls" title="Permanent link">&para;</a></h3>
+<p>There are two ways human approval can pause a session:</p>
+<p><strong>1. <code>--hitl</code> mode — after every agent turn</strong></p>
+<p>When <code>--hitl</code> is active, after each agent turn you see a prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>  ↩ Enter to continue  ·  type a message to redirect  ·  q to stop:
+</code></pre></div>
+<ul>
+<li><strong>Enter</strong> — continue to the next agent turn</li>
+<li><strong>Any text</strong> — inject that text as a user message into the conversation, then restart the stream</li>
+<li><strong>q</strong> — save the checkpoint and exit cleanly</li>
+</ul>
+<p>After the termination condition fires (e.g. <code>TASK_COMPLETE</code>), the session does not exit silently. A distinct post-session prompt appears:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>  Session complete.
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  Type a follow-up message to continue  ·  press Enter to exit:
+</code></pre></div>
+<ul>
+<li><strong>Enter</strong> — end the session cleanly</li>
+<li><strong>Any text</strong> — inject a follow-up message and continue the session (the termination condition resets for the next run of the orchestrator)</li>
+</ul>
+<p>This lets you keep interacting with the agent after a task completes without needing to restart or resume.</p>
+<p><strong>Shell command approval in <code>--hitl</code> mode</strong></p>
+<p>When <code>--hitl</code> is active, every <code>shell_run</code> and <code>shell_run_script</code> call pauses for approval before executing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>⏸ Shell command requested:
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  python google_search.py &quot;test&quot;
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Allow? (y/N):
+</code></pre></div>
+<ul>
+<li><strong>y / yes</strong> — the command runs normally</li>
+<li><strong>Enter / anything else</strong> — the command is blocked; the agent receives <code>[DENIED]</code> and can try an alternative or ask you what to do</li>
+</ul>
+<p>Shell command approval only applies in <code>--hitl</code> mode. In normal runs, shell commands execute without prompting.</p>
+<p><strong>2. Per-route approval gates — before a specific route fires</strong></p>
+<p>Individual routes can require explicit approval by setting <code>RequireHumanApproval: true</code> in the route config. This works independently of <code>--hitl</code> — approval gates fire even in normal (non-HITL) mode.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">Keyword</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;HANDOFF</span><span class="nv"> </span><span class="s">TO</span><span class="nv"> </span><span class="s">REVIEWER&quot;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">Agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Reviewer</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">Validator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TestReportValid</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">RequireHumanApproval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p>When the keyword fires and all validators pass, the session pauses:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>⏸ Route approval required.
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  From:    Tester
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  To:      Reviewer
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  Keyword: HANDOFF TO REVIEWER
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Approve? (y/N):
+</code></pre></div>
+<ul>
+<li><strong>y / yes</strong> — the route fires and the target agent is invoked</li>
+<li><strong>Enter / anything else</strong> — the route is blocked; a "route blocked by operator" message is injected and the source agent is re-invoked so it can continue working or await further instructions</li>
+</ul>
+<p><strong>Stuck-agent escalation</strong></p>
+<p>If an agent fails the same validator 3 consecutive times, the session pauses regardless of <code>--hitl</code> mode:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>⚠ HITL intervention required.
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  Agent:    Developer
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  Blocked:  RequireWriteFile (3 consecutive failures)
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  Last error: ...
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>Redirect Developer (Enter to abort session):
+</code></pre></div>
+<ul>
+<li><strong>Any text</strong> — inject a redirect message and restart the stream</li>
+<li><strong>Enter</strong> — abort the session (checkpoint is saved for <code>--resume</code>)</li>
+</ul>
+<h3 id="devui">DevUI<a class="headerlink" href="#devui" title="Permanent link">&para;</a></h3>
+<p><code>--devui</code> starts a lightweight ASP.NET Core server on a randomly assigned port and prints the URL before the session begins:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>DevUI → http://localhost:54321
+</code></pre></div>
+<p>Open the URL in any browser. The page connects via Server-Sent Events and shows agent turns in real time as the session runs.</p>
+<p><strong>What the page shows</strong></p>
+<ul>
+<li>Session ID and task in the header</li>
+<li>A card per agent turn, with agent name (consistently colour-coded), turn number, elapsed time, and token usage (input / output)</li>
+<li>Fenced code blocks (<code>```</code>) rendered as formatted <code>&lt;pre&gt;</code> elements</li>
+<li>A spinning "thinking" indicator when an agent is selected but has not yet responded</li>
+<li>Status chip in the header: <strong>live</strong> while running, <strong>✓ complete</strong> or <strong>✗ failed</strong> when the session ends</li>
+</ul>
+<p><strong>Replay on refresh</strong></p>
+<p>Refreshing the page replays the complete event history — all cards from the start of the session are reconstructed instantly. This means you can open the browser after the session has already started (or even after it finishes) and still see everything.</p>
+<p><strong>Combining with other flags</strong></p>
+<p><code>--devui</code> is independent of <code>--hitl</code>, <code>--verbose</code>, and <code>--ci</code> and can be used alongside any of them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--devui<span class="w"> </span>--hitl<span class="w"> </span><span class="s2">&quot;Refactor the auth module&quot;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>fuseraft<span class="w"> </span>run<span class="w"> </span>--devui<span class="w"> </span>--ci<span class="w"> </span>-c<span class="w"> </span>my-team.yaml<span class="w"> </span><span class="s2">&quot;Add integration tests&quot;</span>
+</code></pre></div>
+<hr />
+<h2 id="fuseraft-repl"><code>fuseraft repl</code><a class="headerlink" href="#fuseraft-repl" title="Permanent link">&para;</a></h2>
+<p>Start an interactive chat session with a single model. No config file needed. Includes built-in tools for filesystem access, shell execution, code search, git, and HTTP.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>fuseraft repl [options]
+</code></pre></div>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-m, --model &lt;id&gt;</code></td>
+<td>see below</td>
+<td>Model ID to use (e.g. <code>gpt-4o</code>, <code>claude-sonnet-4-6</code>). Overrides <code>~/.fuseraft/config</code> when set.</td>
+</tr>
+<tr>
+<td><code>-s, --system &lt;prompt&gt;</code></td>
+<td>—</td>
+<td>System prompt. Defaults to a coding/research prompt when tools are enabled.</td>
+</tr>
+<tr>
+<td><code>--no-banner</code></td>
+<td>off</td>
+<td>Skip the ASCII banner.</td>
+</tr>
+<tr>
+<td><code>--no-tools</code></td>
+<td>off</td>
+<td>Disable all built-in tools and start a plain chat session.</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>off</td>
+<td>Enable debug logging and print estimated token count + tool-call count after each turn.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>First-time setup</strong></p>
+<p>If <code>~/.fuseraft/config</code> is missing or incomplete, <code>fuseraft repl</code> runs an interactive setup wizard before starting the session. It prompts for a model ID, provider URL, and API key. Settings are saved after the first successful reply — the config file stores model and endpoint only; the API key goes into the OS keychain. Use <code>/provider setup</code> to reconfigure at any time.</p>
+<p><strong>Custom and enterprise providers</strong> — the wizard accepts any OpenAI-compatible endpoint. Supply the full base URL (e.g. <code>https://chat.mycompany.com/openai/</code>) and any model ID recognised by that endpoint, including non-standard formats such as AWS Bedrock deployment IDs (<code>anthropic.claude-sonnet-4-5-20250929-v1:0</code>). When both a custom endpoint and an API key are provided, auto-detection is skipped entirely and the endpoint is treated as OpenAI-compatible.</p>
+<p>See <a href="../getting-started/#set-your-api-key">Getting Started — Set your API key</a> and <a href="../security/#api-key-storage">Security — API key storage</a> for more detail.</p>
+<p><strong>Model resolution order</strong></p>
+<ol>
+<li><code>--model</code> flag (if passed)</li>
+<li><code>modelId</code> in <code>~/.fuseraft/config</code> (if the config is complete)</li>
+<li>First provider with an API key in the environment (fallback auto-detection):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Default model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td><code>claude-sonnet-4-5</code></td>
+</tr>
+<tr>
+<td><code>OPENAI_API_KEY</code></td>
+<td><code>gpt-4o-mini</code></td>
+</tr>
+<tr>
+<td><code>XAI_API_KEY</code></td>
+<td><code>grok-4-1-fast-reasoning</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_AI_API_KEY</code></td>
+<td><code>gemini-2.0-flash</code></td>
+</tr>
+<tr>
+<td><code>MISTRAL_API_KEY</code></td>
+<td><code>mistral-small-latest</code></td>
+</tr>
+<tr>
+<td><code>DEEPSEEK_API_KEY</code></td>
+<td><code>deepseek-chat</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Built-in tools</strong></p>
+<p>Unless <code>--no-tools</code> is passed, the REPL gives the model access to:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileSystem</td>
+<td><code>read_file</code>, <code>write_file</code>, <code>list_files</code>, <code>delete_file</code></td>
+</tr>
+<tr>
+<td>Shell</td>
+<td><code>shell_run</code>, <code>shell_run_script</code>, <code>shell_get_env</code>, <code>shell_which</code>, <code>shell_get_working_directory</code>, <code>shell_get_session_temp_dir</code></td>
+</tr>
+<tr>
+<td>Search</td>
+<td><code>search_files</code>, <code>search_content</code>, <code>search_symbol</code></td>
+</tr>
+<tr>
+<td>Git</td>
+<td><code>git_status</code>, <code>git_diff</code>, <code>git_log</code>, <code>git_commit</code>, and more</td>
+</tr>
+<tr>
+<td>Http</td>
+<td><code>http_get</code>, <code>http_post</code></td>
+</tr>
+</tbody>
+</table>
+<p>When the model invokes a tool, a dim <code>&gt; tool_name(arg)</code> line is printed and the spinner changes to <code>running…</code> while the tool executes, then resumes <code>thinking…</code> when the model processes the result. Use <code>/tools</code> to see the full list at runtime.</p>
+<p><strong>Slash commands</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>Show all slash commands</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Clear conversation history (system prompt is kept)</td>
+</tr>
+<tr>
+<td><code>/history</code></td>
+<td>Show a condensed view of the conversation (role + preview of each message)</td>
+</tr>
+<tr>
+<td><code>/system</code></td>
+<td>Print the current system prompt</td>
+</tr>
+<tr>
+<td><code>/system &lt;prompt&gt;</code></td>
+<td>Replace the system prompt for the rest of the session</td>
+</tr>
+<tr>
+<td><code>/tools</code></td>
+<td>List active tools grouped by category, with enabled/disabled status</td>
+</tr>
+<tr>
+<td><code>/tools disable &lt;category&gt;</code></td>
+<td>Disable a tool category for the rest of the session (<code>FileSystem</code>, <code>Shell</code>, <code>Search</code>, <code>Git</code>, <code>Http</code>)</td>
+</tr>
+<tr>
+<td><code>/tools enable &lt;category&gt;</code></td>
+<td>Re-enable a previously disabled tool category</td>
+</tr>
+<tr>
+<td><code>/plan &lt;task&gt;</code></td>
+<td>Ask the model to produce a structured JSON plan (no tool calls). Each step has a description, an expected tool name, and an optional expected artifact path.</td>
+</tr>
+<tr>
+<td><code>/plan</code></td>
+<td>Show the currently stored plan</td>
+</tr>
+<tr>
+<td><code>/execute</code></td>
+<td>Run each plan step as a separate turn. After each step the REPL verifies postconditions (tool called, artifact created) and halts with a warning if a step fails.</td>
+</tr>
+<tr>
+<td><code>/resume</code></td>
+<td>Retry the halted step and continue the remaining steps as-is. Use this after manually fixing the issue.</td>
+</tr>
+<tr>
+<td><code>/recover</code></td>
+<td>Inject a failure context hint into the step prompt and retry from the halted step. The agent is told which tool was expected, which tools were actually called, and why the step failed — giving it a better chance of self-correcting.</td>
+</tr>
+<tr>
+<td><code>/memory</code></td>
+<td>List all stored memories (name, type, description)</td>
+</tr>
+<tr>
+<td><code>/memory list</code></td>
+<td>Same as <code>/memory</code></td>
+</tr>
+<tr>
+<td><code>/memory show &lt;name&gt;</code></td>
+<td>Show the full body of a stored memory</td>
+</tr>
+<tr>
+<td><code>/memory delete &lt;name&gt;</code></td>
+<td>Delete a stored memory by name</td>
+</tr>
+<tr>
+<td><code>/memory save</code></td>
+<td>Extract memories from the current session and save them now (also runs automatically on <code>/exit</code>)</td>
+</tr>
+<tr>
+<td><code>/paste</code></td>
+<td>Enter multi-line paste mode; type <code>EOF</code> on its own line to finish</td>
+</tr>
+<tr>
+<td><code>/save</code></td>
+<td>Save a Markdown transcript to <code>repl-&lt;sessionId&gt;.md</code> in the current directory</td>
+</tr>
+<tr>
+<td><code>/save &lt;file&gt;</code></td>
+<td>Save the transcript to a specific file</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>Show estimated context window usage (tokens, per-category breakdown, delta since last check, and projected turns remaining after 2+ turns)</td>
+</tr>
+<tr>
+<td><code>/events</code></td>
+<td>Show event stats for the current session: turns, total tool calls, per-turn tool breakdown, and top tools by frequency</td>
+</tr>
+<tr>
+<td><code>/events stats</code></td>
+<td>Same as <code>/events</code></td>
+</tr>
+<tr>
+<td><code>/safe-mode</code></td>
+<td>Show current safe mode status</td>
+</tr>
+<tr>
+<td><code>/safe-mode on</code></td>
+<td>Disable Shell, Git, and Http tool categories to prevent mutations</td>
+</tr>
+<tr>
+<td><code>/safe-mode off</code></td>
+<td>Restore tool categories to their state before safe mode was enabled</td>
+</tr>
+<tr>
+<td><code>/provider</code></td>
+<td>Show the current model, endpoint, and API key store</td>
+</tr>
+<tr>
+<td><code>/provider setup</code></td>
+<td>Reconfigure provider URL, model ID, and API key; saves immediately</td>
+</tr>
+<tr>
+<td><code>/max-tokens &lt;n&gt;</code></td>
+<td>Cap the model's output to <code>n</code> tokens per response</td>
+</tr>
+<tr>
+<td><code>/max-tokens reset</code></td>
+<td>Restore the provider's default max output tokens</td>
+</tr>
+<tr>
+<td><code>/exit</code></td>
+<td>End the session</td>
+</tr>
+</tbody>
+</table>
+<p>When safe mode is active, the prompt gains a <code>[safe]</code> prefix as a persistent visual reminder.</p>
+<p><strong>Plan / execute workflow</strong></p>
+<p><code>/plan</code> and <code>/execute</code> give you explicit control over when the model thinks versus when it acts.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>&gt; /plan create a Hello World C# console app in ./hello
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  planning…
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  Plan (3 steps). Review, then run /execute.
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  1. Create the project directory
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>     tool: CreateDirectory  creates: hello/
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>  2. Write Program.cs with a Hello World entry point
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>     tool: WriteFile  creates: hello/Program.cs
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>  3. Write hello.csproj targeting net10.0
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>     tool: WriteFile  creates: hello/hello.csproj
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>&gt; /execute
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>  Executing 3-step plan…
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>  Execute step 1 of 3: Create the project directory
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>  &gt; CreateDirectory(hello/)  running…
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>  assistant: Directory created.
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>  ✓ Step 1 complete.  2 steps remaining.
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>  Execute step 2 of 3: Write Program.cs …
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>  …
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>  ✓ Step 3 complete.  Plan finished.
+</code></pre></div>
+<p><code>/plan &lt;task&gt;</code> sends the task to the model with tools disabled and instructs it to output a machine-readable JSON array. Each element carries a <code>step</code> number, a <code>description</code> of the action, an optional <code>tool</code> (the tool name the step is expected to call), and an optional <code>creates</code> (a path that should exist after the step completes).</p>
+<p><code>/execute</code> loads the steps into an execution queue. The REPL drives each step as its own turn — there is no single "run everything" prompt. After each turn it verifies postconditions: if a <code>tool</code> was declared the REPL checks that tool was actually called; if a <code>creates</code> path was declared it checks the file or directory exists. A postcondition failure halts the queue immediately with a warning so you can investigate before anything else is touched.</p>
+<p><strong>Recovering from a halted plan</strong></p>
+<p>When a step fails the REPL preserves the halted step and all remaining steps. You can interact with the agent freely before deciding how to continue.</p>
+<p><code>/resume</code> re-queues the halted step verbatim. Use it when you have already fixed the underlying issue yourself and just want execution to continue.</p>
+<p><code>/recover</code> re-queues the halted step but prepends a recovery context block to the step prompt. The block tells the agent which tool was expected, which tools were actually called, and what the step was trying to accomplish. Use it when you want the agent to diagnose and self-correct without manual intervention.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>&gt; /execute
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  Executing 9-step plan…
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  ⚠ Step 2: expected tool &#39;search_content&#39; was not called.
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  Plan halted. Run /recover to let the agent diagnose and retry, or /resume to retry directly.
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>&gt; /recover
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>  Halted step: 2 of 9 — Search codebase for .NET 9 references
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>  Expected tool: search_content
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>  Tools called:  patch_file, patch_file, patch_file
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>  Recovery context set. Retrying from step 2…
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>  ✓ Step 2 complete.  7 steps remaining.
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>  …
+</code></pre></div>
+<p>If the retry fails again the plan halts a second time and both <code>/recover</code> and <code>/resume</code> remain available. <code>/clear</code> discards halted state along with the rest of the session.</p>
+<p><strong>Memory commands</strong></p>
+<p>The REPL automatically maintains a persistent memory store at <code>~/.fuseraft/memory/repl/</code>. Each entry is identified by a UUID and stored as <code>memory_{guid}.md</code>. Memories are <strong>scoped to the working directory</strong> where they were created:</p>
+<ul>
+<li>If the current directory contains a <code>.fuseraft/</code> folder, the REPL loads only memories whose GUIDs are listed in <code>.fuseraft/memory_refs.json</code>. Directories with a <code>.fuseraft/</code> folder but no refs file start with an empty memory set (no cross-project bleed).</li>
+<li>Directories without a <code>.fuseraft/</code> folder fall back to loading all global memories (legacy behaviour, useful outside of a project context).</li>
+</ul>
+<p>When a memory is saved, the REPL writes the entry to the global store and registers its GUID in <code>.fuseraft/memory_refs.json</code> for the current directory. Repeated saves of the same-named memory reuse the existing GUID, so the entry is updated in-place rather than duplicated.</p>
+<p>At session start, scoped memories are injected into the system prompt. When the session ends (via <code>/exit</code> or Ctrl+C), the model is prompted to extract key facts and they are saved automatically.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>&gt; /memory
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  [user_role] (user): Senior engineer working on fuseraft-cli
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  [feedback_terse] (feedback): Prefers concise responses without trailing summaries
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>&gt; /memory show user_role
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  ---
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  guid: 3f1a8c2e...
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>  name: user_role
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>  type: user
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>  ---
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>  Senior software engineer working on the fuseraft-cli codebase. Expert in C# and
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>  distributed systems. Prefers direct answers over lengthy explanations.
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>&gt; /memory delete feedback_terse
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>  Deleted memory &#39;feedback_terse&#39;.
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>&gt; /memory save
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>  saving memory…  2 entries saved.
+</code></pre></div>
+<p>Each memory file lives at <code>~/.fuseraft/memory/repl/memory_{guid}.md</code>. Use <code>/memory save</code> mid-session if you want to capture facts before the session ends naturally.</p>
+<p><strong>Event log</strong></p>
+<p>Every session appends structured JSONL events to <code>.fuseraft/repl_events.jsonl</code> in the current working directory (created automatically). Events include <code>session_start</code>, <code>user_input</code>, <code>tool_call</code>, <code>assistant_response</code>, <code>command</code>, and <code>session_end</code>, each stamped with a UTC timestamp and session ID. Use <code>/events</code> to view a summary of the current session without leaving the REPL.</p>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Start a REPL with auto-detected model and built-in tools</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>fuseraft<span class="w"> </span>repl
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c1"># Use a specific model</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>fuseraft<span class="w"> </span>repl<span class="w"> </span>--model<span class="w"> </span>grok-4-1-fast-reasoning
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="c1"># Plain chat — no tools</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>fuseraft<span class="w"> </span>repl<span class="w"> </span>--model<span class="w"> </span>grok-4-1-fast-reasoning<span class="w"> </span>--no-tools
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="c1"># Set a system prompt at startup</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>fuseraft<span class="w"> </span>repl<span class="w"> </span>--model<span class="w"> </span>grok-code-fast-1<span class="w"> </span>--system<span class="w"> </span><span class="s2">&quot;You are a Rust expert.&quot;</span>
+</code></pre></div>
+<p>Press Ctrl+C during a streaming response to cancel that request and return to the prompt. Press Ctrl+C at the prompt (no active request) or type <code>/exit</code> to end the session.</p>
+<hr />
+<h2 id="fuseraft-sessions"><code>fuseraft sessions</code><a class="headerlink" href="#fuseraft-sessions" title="Permanent link">&para;</a></h2>
+<p>Manage session checkpoints.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>fuseraft sessions [options]
+</code></pre></div>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a, --all</code></td>
+<td>off</td>
+<td>Include completed sessions (default shows only incomplete).</td>
+</tr>
+<tr>
+<td><code>-d, --delete &lt;target&gt;</code></td>
+<td>—</td>
+<td>Delete session by ID, or <code>all</code> to delete all completed sessions.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># List incomplete sessions</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>fuseraft<span class="w"> </span>sessions
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># List all sessions including completed</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>fuseraft<span class="w"> </span>sessions<span class="w"> </span>--all
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Delete a specific session</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>fuseraft<span class="w"> </span>sessions<span class="w"> </span>--delete<span class="w"> </span>a3f92c1d
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="c1"># Purge all completed sessions</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>fuseraft<span class="w"> </span>sessions<span class="w"> </span>--delete<span class="w"> </span>all
+</code></pre></div>
+<p>Session files are stored in <code>~/.fuseraft/sessions/</code> with owner-only permissions.</p>
+<hr />
+<h2 id="fuseraft-plugins"><code>fuseraft plugins</code><a class="headerlink" href="#fuseraft-plugins" title="Permanent link">&para;</a></h2>
+<p>List all registered plugins and their functions.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>fuseraft plugins [options]
+</code></pre></div>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p, --plugin &lt;name&gt;</code></td>
+<td>—</td>
+<td>Filter to plugins whose name contains this substring (case-insensitive).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># Show all plugins</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>fuseraft<span class="w"> </span>plugins
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c1"># Show only the Shell plugin</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>fuseraft<span class="w"> </span>plugins<span class="w"> </span>--plugin<span class="w"> </span>shell
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="c1"># Show only MCP-sourced plugins (by partial name match)</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>fuseraft<span class="w"> </span>plugins<span class="w"> </span>--plugin<span class="w"> </span>demo
+</code></pre></div>
+<p>Output shows built-in plugins (C# methods decorated with <code>[Description]</code>) and MCP-sourced plugins (tools from connected servers) separately.</p>
+<hr />
+<h2 id="fuseraft-validate"><code>fuseraft validate</code><a class="headerlink" href="#fuseraft-validate" title="Permanent link">&para;</a></h2>
+<p>Validate a config file without starting a session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>fuseraft validate &lt;path&gt; [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;path&gt;</code></td>
+<td>Path to the orchestration config file. JSON (<code>.json</code>) and YAML (<code>.yaml</code> / <code>.yml</code>) are both accepted.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--strict</code></td>
+<td>off</td>
+<td>Fail if any agent references a plugin not in the default built-in registry.</td>
+</tr>
+<tr>
+<td><code>--diagram</code></td>
+<td>off</td>
+<td>Print a Mermaid flowchart of the workflow after validation.</td>
+</tr>
+<tr>
+<td><code>--check-connectivity</code> / <code>-c</code></td>
+<td>off</td>
+<td>Make a minimal live test call to each unique provider endpoint to verify the API key is valid and the endpoint is reachable. See below.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checks performed</strong></p>
+<ol>
+<li>File exists and contains valid JSON or YAML (syntax checked based on extension)</li>
+<li>Top-level <code>Orchestration</code> key is present</li>
+<li>Every agent has a non-empty <code>Name</code>, <code>Instructions</code>, and <code>ModelId</code></li>
+<li>Agent names are unique within the config</li>
+<li><code>FunctionChoice</code> values are <code>auto</code>, <code>required</code>, or <code>none</code></li>
+<li>Selection strategy type is <code>sequential</code>, <code>llm</code>, <code>keyword</code>, <code>structured</code>, or <code>magentic</code></li>
+<li>If LLM selection: <code>Selection.Model</code> is configured</li>
+<li>If keyword selection: <code>Routes</code> array is non-empty</li>
+<li>If magentic selection: <code>Selection.Magentic.Model</code> is configured; warns if a non-default <code>Termination</code> section is present (it is ignored for Magentic)</li>
+<li>Termination strategy type is <code>regex</code>, <code>maxiterations</code>, or <code>composite</code></li>
+<li>Regex termination: <code>Pattern</code> is non-empty</li>
+<li>Agent names referenced in termination strategies exist in the agents list</li>
+<li>If <code>Telemetry</code> is set: <code>OtlpEndpoint</code> is a valid absolute URI</li>
+<li>With <code>--strict</code>: every plugin name in any agent's <code>Plugins</code> list is registered</li>
+<li>For every <code>ApiKeyEnvVar</code> referenced: the environment variable is set in the current shell (warning if missing)</li>
+</ol>
+<p><strong>Exit codes</strong></p>
+<ul>
+<li><code>0</code> — validation passed (warnings may still be printed)</li>
+<li><code>1</code> — one or more errors found</li>
+</ul>
+<p><strong><code>--check-connectivity</code> / <code>-c</code></strong></p>
+<p>After all static checks, makes a 1-token chat request to each unique provider endpoint. Providers are deduplicated by <code>(endpoint, modelId, apiKey)</code> so a config with five agents on the same Claude model only hits Anthropic once. Covers all model slots: agent models, LLM/Magentic selection models, and the compaction model.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>fuseraft<span class="w"> </span>validate<span class="w"> </span>config/orchestration.yaml<span class="w"> </span>--check-connectivity
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>fuseraft<span class="w"> </span>validate<span class="w"> </span>config/orchestration.yaml<span class="w"> </span>-c
+</code></pre></div>
+<p>Sample output:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>✓ claude-opus-4-5 (api.anthropic.com) — key valid   agents: Planner, Developer, Tester
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>✗ gpt-4o (api.openai.com)             — invalid API key (HTTP 401)   agents: Reviewer
+</code></pre></div>
+<p>Failures are counted as errors and reflected in the exit code. The check has a 15-second timeout per endpoint. <strong>Each call costs approximately 1 input + 1 output token</strong> — negligible, but non-zero.</p>
+<p>Models with no resolvable API key (env var unset and no literal <code>ApiKey</code>) are skipped; the missing-key warning from the static checks already covers them.</p>
+<p><strong><code>--diagram</code> output</strong></p>
+<p>Prints a Mermaid <code>flowchart LR</code> to stdout after the validation result. Each keyword route becomes a labelled edge; validators appear as additional lines in the label. Terminal routes (the self-routing convention, e.g. <code>APPROVED</code> from Reviewer → Reviewer) point to a <code>Done</code> node rather than looping back.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>fuseraft<span class="w"> </span>validate<span class="w"> </span>config/orchestration.yaml<span class="w"> </span>--diagram
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>fuseraft<span class="w"> </span>validate<span class="w"> </span>config/examples/orchestration.yaml<span class="w"> </span>--diagram
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>flowchart LR
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>  Task([Task])
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>  Planner[&quot;Planner&quot;]
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>  Developer[&quot;Developer&quot;]
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>  Tester[&quot;Tester&quot;]
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>  Reviewer[&quot;Reviewer&quot;]
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>  Done([&quot;✓ Done&quot;])
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>  Task --&gt; Planner
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>  Planner --&gt;|&quot;HANDOFF TO DEVELOPER&lt;br/&gt;RequireBrief&quot;| Developer
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>  Developer --&gt;|&quot;HANDOFF TO TESTER&lt;br/&gt;RequireWriteFile&lt;br/&gt;RequireShellPass&quot;| Tester
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>  Tester --&gt;|&quot;HANDOFF TO REVIEWER&lt;br/&gt;TestReportValid&quot;| Reviewer
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>  Tester --&gt;|&quot;BUGS FOUND&quot;| Developer
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>  Reviewer --&gt;|&quot;REVISION REQUIRED&quot;| Developer
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>  Reviewer --&gt;|&quot;REPLAN REQUIRED&quot;| Planner
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>  Reviewer --&gt;|&quot;APPROVED&lt;br/&gt;RequireShellPass&lt;br/&gt;RequireReviewJudgement&quot;| Done
+</code></pre></div>
+<p>Paste the output into <a href="https://mermaid.live">mermaid.live</a> to render it. The diagram is printed regardless of whether validation passed or failed, so it can be used to visually debug a broken config.</p>
+<p>For sequential configs the diagram renders as a simple linear chain: <code>Task → Agent1 → Agent2 → …</code>.</p>
+<hr />
+<h2 id="fuseraft-config"><code>fuseraft config</code><a class="headerlink" href="#fuseraft-config" title="Permanent link">&para;</a></h2>
+<p>Display or list config files.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>fuseraft config [path] [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[path]</code></td>
+<td><code>config/orchestration.yaml</code></td>
+<td>Config file to display.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-l, --list</code></td>
+<td>off</td>
+<td>List all <code>.json</code>, <code>.yaml</code>, and <code>.yml</code> files found under <code>config/</code> instead of displaying a single file.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Display default config as formatted tables</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>fuseraft<span class="w"> </span>config
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># Display a specific config</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>fuseraft<span class="w"> </span>config<span class="w"> </span>configs/devops-team.json
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="c1"># List all configs in the configs/ directory</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>fuseraft<span class="w"> </span>config<span class="w"> </span>--list
+</code></pre></div>
+<hr />
+<h2 id="fuseraft-init"><code>fuseraft init</code><a class="headerlink" href="#fuseraft-init" title="Permanent link">&para;</a></h2>
+<p>Generate a ready-to-run YAML orchestration config from an interactive wizard or explicit flags.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>fuseraft init [output] [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[output]</code></td>
+<td><code>config/orchestration.yaml</code></td>
+<td>Path to write the generated config.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t, --template &lt;name&gt;</code></td>
+<td>interactive</td>
+<td>Team template to use. See templates below.</td>
+</tr>
+<tr>
+<td><code>-m, --model &lt;id&gt;</code></td>
+<td>auto-detected</td>
+<td>Model ID to use for all agents. Auto-detected from your API keys if omitted.</td>
+</tr>
+<tr>
+<td><code>-e, --endpoint &lt;url&gt;</code></td>
+<td><code>~/.fuseraft/config</code></td>
+<td>Provider API endpoint URL. Defaults to the endpoint saved in <code>~/.fuseraft/config</code> if present.</td>
+</tr>
+<tr>
+<td><code>--no-interactive</code></td>
+<td>off</td>
+<td>Skip all prompts and generate with the supplied options and defaults.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Templates</strong></p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dev-team</code></td>
+<td>Five-agent pipeline: Planner → Developer → Tester → Reviewer with keyword routing, plus a periodic Verifier that audits the evidence graph for inconsistencies</td>
+</tr>
+<tr>
+<td><code>research</code></td>
+<td>Two-agent pipeline: Researcher gathers information, Writer produces the final report</td>
+</tr>
+<tr>
+<td><code>devops</code></td>
+<td>Three-agent pipeline for infrastructure and deployment tasks</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>Two-agent pipeline: Writer drafts, Editor refines and approves</td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td>Single general-purpose agent for simple tasks</td>
+</tr>
+<tr>
+<td><code>brownfield</code></td>
+<td>Four-agent pipeline: Archaeologist recons the codebase, Planner designs the change, Developer implements with change-envelope enforcement, Reviewer inspects by code review</td>
+</tr>
+<tr>
+<td><code>magentic</code></td>
+<td>Magentic-managed team: a manager LLM plans and coordinates Researcher + Developer agents dynamically</td>
+</tr>
+<tr>
+<td><code>designer</code></td>
+<td>Single-agent orchestration that designs, writes, and validates fuseraft configs interactively — describe your use case in plain language and get a ready-to-run YAML config back</td>
+</tr>
+<tr>
+<td><code>graph</code></td>
+<td>Planner → Developer → Tester → Reviewer as a declarative directed graph; forward edges advance the phase, back-edges (REVISION REQUIRED, BUGS FOUND, REPLAN REQUIRED) restart from the target node</td>
+</tr>
+<tr>
+<td><code>brownfield-graph</code></td>
+<td>Brownfield codebase pipeline as a directed graph; Archaeologist → Planner → Developer → Reviewer/approved; the Reviewer has two distinct back-edges — REVISION REQUIRED routes to Developer and REPLAN REQUIRED routes to Planner</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model auto-detection</strong></p>
+<p>If <code>--model</code> is not provided, <code>init</code> first checks the <code>ModelId</code> saved in <code>~/.fuseraft/config</code>. If no model is saved there, it inspects environment variables in this order and picks the default model for the first provider that has a key set:</p>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Default model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPENAI_API_KEY</code></td>
+<td><code>gpt-4o</code></td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td><code>claude-sonnet-4-6</code></td>
+</tr>
+<tr>
+<td><code>XAI_API_KEY</code></td>
+<td><code>grok-4</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_AI_API_KEY</code></td>
+<td><code>gemini-2.5-flash</code></td>
+</tr>
+<tr>
+<td><code>MISTRAL_API_KEY</code></td>
+<td><code>mistral-medium-latest</code></td>
+</tr>
+<tr>
+<td><code>DEEPSEEK_API_KEY</code></td>
+<td><code>deepseek-chat</code></td>
+</tr>
+</tbody>
+</table>
+<p>If no key is set, <code>gpt-4o</code> is used as the fallback default.</p>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Interactive wizard (prompts for template, model, provider URL, and output path)</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>fuseraft<span class="w"> </span>init
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="c1"># Write to a custom path</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/my-team.yaml
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="c1"># Non-interactive with explicit template and model</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>dev-team<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-6
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>minimal<span class="w"> </span>--no-interactive
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="c1"># Brownfield codebase — Archaeologist recons first, then plan → implement → review</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>brownfield
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>brownfield<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-6<span class="w"> </span>--endpoint<span class="w"> </span>https://api.anthropic.com
+<a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a>
+<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="c1"># Generate a Magentic team config</span>
+<a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>magentic
+<a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/magentic-team.yaml<span class="w"> </span>--template<span class="w"> </span>magentic<span class="w"> </span>--model<span class="w"> </span>gpt-4o
+<a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a>
+<a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="c1"># Generate an Orchestration Designer — describe your use case, get a validated config back</span>
+<a id="__codelineno-27-20" name="__codelineno-27-20" href="#__codelineno-27-20"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>designer
+<a id="__codelineno-27-21" name="__codelineno-27-21" href="#__codelineno-27-21"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/designer.yaml<span class="w"> </span>--template<span class="w"> </span>designer<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-6
+<a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a>
+<a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a><span class="c1"># Graph pipeline — explicit directed-graph topology with forward edges and back-edges</span>
+<a id="__codelineno-27-24" name="__codelineno-27-24" href="#__codelineno-27-24"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>graph
+<a id="__codelineno-27-25" name="__codelineno-27-25" href="#__codelineno-27-25"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/graph-team.yaml<span class="w"> </span>--template<span class="w"> </span>graph<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-6
+<a id="__codelineno-27-26" name="__codelineno-27-26" href="#__codelineno-27-26"></a>
+<a id="__codelineno-27-27" name="__codelineno-27-27" href="#__codelineno-27-27"></a><span class="c1"># Brownfield graph — Archaeologist → Planner → Developer → Reviewer/approved with multi-target back-edges</span>
+<a id="__codelineno-27-28" name="__codelineno-27-28" href="#__codelineno-27-28"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>--template<span class="w"> </span>brownfield-graph
+<a id="__codelineno-27-29" name="__codelineno-27-29" href="#__codelineno-27-29"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/brownfield-graph.yaml<span class="w"> </span>--template<span class="w"> </span>brownfield-graph<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-6
+<a id="__codelineno-27-30" name="__codelineno-27-30" href="#__codelineno-27-30"></a>
+<a id="__codelineno-27-31" name="__codelineno-27-31" href="#__codelineno-27-31"></a><span class="c1"># CI / scripted usage</span>
+<a id="__codelineno-27-32" name="__codelineno-27-32" href="#__codelineno-27-32"></a>fuseraft<span class="w"> </span>init<span class="w"> </span>config/ci-team.yaml<span class="w"> </span>--template<span class="w"> </span>dev-team<span class="w"> </span>--model<span class="w"> </span>gpt-4o<span class="w"> </span>--no-interactive
+</code></pre></div>
+<p>After generating, <code>init</code> prints the next steps:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Review:   fuseraft config config/orchestration.yaml
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>Validate: fuseraft validate config/orchestration.yaml
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>Run:      fuseraft run --config config/orchestration.yaml &quot;Your task&quot;
+</code></pre></div>
+<hr />
+<h2 id="fuseraft-context"><code>fuseraft context</code><a class="headerlink" href="#fuseraft-context" title="Permanent link">&para;</a></h2>
+<p>Manage reference material that is automatically available to all agents in a session.</p>
+<p>When a session starts, fuseraft reads the context index and appends a summary block to every agent's system prompt. Agents can then call <code>read_file</code> to access the files — no extra tool is needed and no discovery step is required.</p>
+<p>Files are stored in <code>.fuseraft/context/&lt;name&gt;/</code> inside the project working directory, so they are always inside the sandbox.</p>
+<h3 id="fuseraft-context-add"><code>fuseraft context add</code><a class="headerlink" href="#fuseraft-context-add" title="Permanent link">&para;</a></h3>
+<p>Import a file or directory into the context store.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>fuseraft context add &lt;source&gt; [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;source&gt;</code></td>
+<td>Path to the file or directory to import. Supports <code>~</code> expansion.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-n, --name &lt;alias&gt;</code></td>
+<td>Filename without extension (files) or directory name (dirs)</td>
+<td>Short alias used to reference this item in agent prompts. Only letters, digits, hyphens, and underscores are allowed.</td>
+</tr>
+<tr>
+<td><code>-d, --description &lt;text&gt;</code></td>
+<td>—</td>
+<td>Human-readable description appended to the context entry in agent prompts.</td>
+</tr>
+<tr>
+<td><code>--dir &lt;path&gt;</code></td>
+<td>Current directory</td>
+<td>Project directory containing <code>.fuseraft/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1"># Import a single file (name derived from filename: &quot;architecture&quot;)</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>add<span class="w"> </span>~/docs/architecture.pdf
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="c1"># Import with an explicit alias and description</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>add<span class="w"> </span>~/data/schema.sql<span class="w"> </span>--name<span class="w"> </span>db-schema<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Production database schema&quot;</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="c1"># Import an entire directory</span>
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>add<span class="w"> </span>~/specs/<span class="w"> </span>--name<span class="w"> </span>specs<span class="w"> </span>--description<span class="w"> </span><span class="s2">&quot;Product specifications&quot;</span>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="c1"># Target a specific project directory</span>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>add<span class="w"> </span>~/docs/runbook.md<span class="w"> </span>--dir<span class="w"> </span>~/projects/my-app
+</code></pre></div>
+<p>After importing, agents see an entry like this at the top of their system prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>CONTEXT — reference material imported for this session (use read_file to access):
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>  [db-schema] — Production database schema
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    .fuseraft/context/db-schema/schema.sql  (12.4 KB, imported 2026-04-12)
+</code></pre></div>
+<h3 id="fuseraft-context-list"><code>fuseraft context list</code><a class="headerlink" href="#fuseraft-context-list" title="Permanent link">&para;</a></h3>
+<p>List all imported context items.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>fuseraft context list [options]
+</code></pre></div>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dir &lt;path&gt;</code></td>
+<td>Current directory</td>
+<td>Project directory containing <code>.fuseraft/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>list
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>list<span class="w"> </span>--dir<span class="w"> </span>~/projects/my-app
+</code></pre></div>
+<h3 id="fuseraft-context-remove"><code>fuseraft context remove</code><a class="headerlink" href="#fuseraft-context-remove" title="Permanent link">&para;</a></h3>
+<p>Remove a context item and delete its copied files.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>fuseraft context remove &lt;name&gt; [options]
+</code></pre></div>
+<p><strong>Arguments</strong></p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;name&gt;</code></td>
+<td>Alias of the context item to remove.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dir &lt;path&gt;</code></td>
+<td>Current directory</td>
+<td>Project directory containing <code>.fuseraft/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>remove<span class="w"> </span>db-schema
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>fuseraft<span class="w"> </span>context<span class="w"> </span>remove<span class="w"> </span>specs<span class="w"> </span>--dir<span class="w"> </span>~/projects/my-app
+</code></pre></div>
+<p>When the last item is removed the <code>index.json</code> file is also deleted, leaving the context directory clean.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../getting-started/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Getting Started">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Getting Started
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--next" aria-label="Next: Configuration">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Configuration
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
