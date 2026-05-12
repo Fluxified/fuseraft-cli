@@ -387,6 +387,22 @@ Agents:
 
 ---
 
+## Time
+
+Provides a simple wait mechanism allowing agents to pause execution for a specific duration. This is typically used after starting a background service (via `shell_run_background`) to allow it time to initialize before attempting to connect to it.
+
+```yaml
+Plugins:
+  - Shell
+  - Time
+```
+
+| Function | Parameters | Description |
+|----------|-----------|-------------|
+| `time_sleep` | `seconds` | Pause execution for the specified number of seconds (maximum 120). |
+
+---
+
 ## MCP plugins
 
 In addition to the built-in plugins above, tools from any connected MCP server are available as plugins. The plugin name is the `Name` field from `McpServers` config.

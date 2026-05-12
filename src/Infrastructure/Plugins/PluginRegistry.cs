@@ -22,6 +22,7 @@ namespace fuseraft.Infrastructure.Plugins;
 ///   <item><term>Probe</term><description>Run code snippets, assert outputs with PASS/FAIL verdicts, and test hypotheses using Given/When/Then structure.</description></item>
 ///   <item><term>CodeExecution</term><description>Docker-backed sandboxed execution and persistent REPL sessions for Python and Node.js.</description></item>
 ///   <item><term>Handoff</term><description>Type-safe routing signal. Agents call <c>handoff(route_keyword: "...")</c> to hand off to the next step; the tool loop is terminated immediately so no further tools can be called after the signal.</description></item>
+///   <item><term>Time</term><description>Pause execution for a specified number of seconds.</description></item>
 ///   <item><term>Scratchpad</term><description>Per-agent persistent key-value store that survives across sessions. Registered here with a stub; per-agent instances with real paths are created in <see cref="fuseraft.Infrastructure.AgentFactory"/>.</description></item>
 ///   <item><term>Chatroom</term><description>Shared append-only JSONL message log for agent-to-agent coordination. Registered here with a stub; per-agent instances with real paths are created in <see cref="fuseraft.Infrastructure.AgentFactory"/>.</description></item>
 ///   <item><term>Changes</term><description>Read-only view of the session change log. Registered here with a stub; the real instance is registered by OrchestratorBuilder when ChangeTracking is configured.</description></item>
@@ -71,6 +72,7 @@ public sealed class PluginRegistry : IDisposable
         Register("Probe",      () => new ProbePlugin());
         Register("CodeExecution", () => new CodeExecutionPlugin());
         Register("Handoff",       () => new HandoffPlugin());
+        Register("Time",          () => new TimePlugin());
 
         // Stub registrations so `fuseraft plugins` can reflect function names and descriptions.
         // At runtime, AgentFactory replaces Scratchpad, Chatroom, and SubAgent with per-agent

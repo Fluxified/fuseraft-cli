@@ -30,6 +30,7 @@ namespace fuseraft.Infrastructure.Plugins;
 ///   <item><term>Chatroom</term><description><c>read</c> · <c>write</c> (send)</description></item>
 ///   <item><term>Probe</term><description><c>run</c> (all probe operations execute code)</description></item>
 ///   <item><term>CodeExecution</term><description><c>read</c> (check_docker) · <c>execute</c> (sandbox_run, repl_*)</description></item>
+///   <item><term>Time</term><description><c>wait</c> (time_sleep)</description></item>
 /// </list>
 /// </para>
 /// </summary>
@@ -135,6 +136,9 @@ internal static class PluginCapabilityMap
         ["code_execution_repl_exec"]       = "execute",
         ["code_execution_repl_reset"]      = "execute",
         ["code_execution_repl_stop"]       = "execute",
+
+        // Time
+        ["time_sleep"]                     = "wait",
     };
 
     /// <summary>
